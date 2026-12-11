@@ -165,19 +165,18 @@ the committed evidence.
 
 ## Install and use
 
-Once the official plugin index admits a release, a host installs it by id and
-checks it:
+The official index (`pohunekd/pohunek-plugin-index`) lists 0.2.0 and 0.2.1
+(each entry admitted only for a published release of this repository, built by
+`.github/workflows/release.yml`), so a host installs it by id and checks it
+(core >= 0.45.0, Linux x86_64 or macOS arm64; see [Platforms](#platforms)):
 
 ```bash
 pohunek plugin install pohunek.runtime.cline
 pohunek doctor
 ```
 
-The index does not list it yet (`pohunekd/pohunek-plugin-index` admits an
-entry only for a published release of this repository, built by
-`.github/workflows/release.yml`). `pohunek plugin install` and `plugin doctor`
-of the built archive on an isolated daemon are what `pohunek-plugin-kit prove`
-runs (see [Platforms](#platforms)). Until then, install it from a checkout:
+For development, or to build and install a checkout without an index entry,
+install it from a checkout:
 
 ```bash
 cargo xtask package build /path/to/plugin-cline/package --output cline.tar.zst   # in zajca/pohunek
@@ -736,9 +735,9 @@ after 3 s: exit code 1, an `error` record `run timed out after 3s` and
   macOS screen to read. `pohunek-plugin-kit smoke` was not run on either platform.
 - **Install by id and `pohunek doctor` on a host** (D2 of #6): `prove` runs
   the install and `plugin doctor` on an isolated throwaway-index daemon, never
-  `pohunek plugin install pohunek.runtime.cline` from the official index (no
-  release or entry exists yet) and never `pohunek doctor` on a real host, on
-  either platform.
+  `pohunek plugin install pohunek.runtime.cline` from the official index (the
+  entry lists 0.2.1 and an install by id resolves it) and never `pohunek doctor`
+  on a real host, on either platform.
 - **Other platforms** (macOS x86_64, Windows, Linux arm64, musl): none.
 - **Arch package** (`cline-cli`): the `arch` step records the layout only when
   the host package equals the release; the 3.0.75 package of the capture host is
