@@ -10,7 +10,7 @@ terminal coding agent.
 | Runtime id (`--agent`) | `cline` |
 | Upstream | Cline CLI by Cline Bot Inc. (Apache-2.0), npm package `cline` |
 | Supported range | `[3.0.74, 4.0.0)`: every later 3.x release is supported, the next major (`4.0.0`) is refused |
-| Status | **P4, platforms and index admission**: `package/` (launch, status, resume, local placement, reported session identity, subagents, observation of a `cline` started outside Pohunek) for Cline 3.0.75 (range `[3.0.74, 4.0.0)`), captured on Linux x86_64 and checked on macOS arm64 only as far as [Platforms](#platforms) says. **Minimum core is 0.45.0**, the first release with `transcripts-cline-session-v1` ([zajca/pohunek#1954](https://github.com/zajca/pohunek/issues/1954)); the kit pins the `v0.45.0` tag (an older core refuses the descriptor with `runtime_feature_unsupported`, not driven here). The plugin index entry is prepared, not admitted |
+| Status | **P4, platforms and index admission**: `package/` (launch, status, resume, local placement, reported session identity, subagents, observation of a `cline` started outside Pohunek) for Cline 3.0.75 (range `[3.0.74, 4.0.0)`), captured on Linux x86_64 and checked on macOS arm64 only as far as [Platforms](#platforms) says. **Minimum core is 0.45.0**, the first release with `transcripts-cline-session-v1` ([zajca/pohunek#1954](https://github.com/zajca/pohunek/issues/1954)); the kit pins the `v0.45.0` tag (an older core refuses the descriptor with `runtime_feature_unsupported`, not driven here). The plugin is admitted to the official index (`pohunekd/pohunek-plugin-index`): 0.2.0 and 0.2.1 are listed, so `pohunek plugin install pohunek.runtime.cline` resolves 0.2.1 |
 
 The plugin carries data and evidence only (descriptor, detect rules, captures).
 Handlers, reporters and parsers stay in the core repository
@@ -581,8 +581,9 @@ Findings of the smoke run:
 ## Platforms
 
 Package `pohunek.runtime.cline` 0.2.0 (the 0.2.1 checkout states the range
-`[3.0.74, 4.0.0)`; 0.2.1 is not released yet, so an install by id still
-resolves 0.2.0), digest
+`[3.0.74, 4.0.0)`; 0.2.1 is released and admitted to the index
+(`pohunekd/pohunek-plugin-index#36`), so an install by id resolves 0.2.1),
+digest
 `sha256:8db92baf5c4e98b958dffee90a7b4fae2b45b60659b0c5b0ebfb47cd6981b9d2`
 (identical on both platforms), Cline 3.0.75, core v0.45.0, except the
 `scripts/smoke` rows (Cline 3.0.74, core `4f1b8689`, not rerun on the
