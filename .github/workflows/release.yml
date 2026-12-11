@@ -8,9 +8,12 @@ permissions: {}
 
 jobs:
   release:
-    uses: zajca/pohunek/.github/workflows/plugin-release.yml@v0.45.0
+    # v0.46.1: its build job compiles `xtask` with `--no-default-features`, so
+    # the archive build needs no libghostty-vt library, and the attesting job
+    # declares the repository's `release` environment.
+    uses: zajca/pohunek/.github/workflows/plugin-release.yml@v0.46.1
     with:
-      core-tag: v0.45.0
+      core-tag: v0.46.1
       package-dir: package
     permissions:
       contents: write

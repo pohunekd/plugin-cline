@@ -9,7 +9,8 @@ terminal coding agent.
 | Package id | `pohunek.runtime.cline` |
 | Runtime id (`--agent`) | `cline` |
 | Upstream | Cline CLI by Cline Bot Inc. (Apache-2.0), npm package `cline` |
-| Status | **P4, platforms and index admission**: `package/` (launch, status, resume, local placement, reported session identity, subagents, observation of a `cline` started outside Pohunek) for Cline 3.0.75 (range from 3.0.74), captured on Linux x86_64 and checked on macOS arm64 only as far as [Platforms](#platforms) says. **Minimum core is 0.45.0**, the first release with `transcripts-cline-session-v1` ([zajca/pohunek#1954](https://github.com/zajca/pohunek/issues/1954)); the kit pins the `v0.45.0` tag (an older core refuses the descriptor with `runtime_feature_unsupported`, not driven here). The plugin index entry is prepared, not admitted |
+| Supported range | `[3.0.74, 4.0.0)`: every later 3.x release is supported, the next major (`4.0.0`) is refused |
+| Status | **P4, platforms and index admission**: `package/` (launch, status, resume, local placement, reported session identity, subagents, observation of a `cline` started outside Pohunek) for Cline 3.0.75 (range `[3.0.74, 4.0.0)`), captured on Linux x86_64 and checked on macOS arm64 only as far as [Platforms](#platforms) says. **Minimum core is 0.45.0**, the first release with `transcripts-cline-session-v1` ([zajca/pohunek#1954](https://github.com/zajca/pohunek/issues/1954)); the kit pins the `v0.45.0` tag (an older core refuses the descriptor with `runtime_feature_unsupported`, not driven here). The plugin index entry is prepared, not admitted |
 
 The plugin carries data and evidence only (descriptor, detect rules, captures).
 Handlers, reporters and parsers stay in the core repository
@@ -112,8 +113,11 @@ and never runs it.
 
 ## Drift tracking
 
-The supported range has no upper bound the descriptor can state, so a newer
-Cline release is checked by capture instead. `.github/workflows/drift.yml`
+The supported range runs to the next major (`[3.0.74, 4.0.0)`), so a later
+3.x release launches without a package update; a newer Cline release is
+still checked by capture, and the next major is refused until the range
+moves. Only 3.0.74 and 3.0.75 screens are captured, so a later 3.x that
+moves the composer or a dialog needs a fresh capture. `.github/workflows/drift.yml`
 runs weekly (and on `workflow_dispatch`, optionally with `release` set to a
 release other than the newest). It installs the newest `cline` release from the
 npm registry, runs `scripts/capture all` against the loopback stub in the usual
@@ -226,7 +230,8 @@ What the package does:
   modal takes the first key of the initial input; three launches on one data
   root showed none, `compat/screens/promo-suppressed-*`). It passes no prompt
   argument: the initial input is typed into the composer once it is drawn.
-- Accepts Cline `3.0.74` and every later release (open range, see Limits).
+- Accepts Cline `3.0.74` and every later 3.x release; the range
+  `[3.0.74, 4.0.0)` runs to the next major and refuses `4.0.0` (see Limits).
 - Passes a core-generated id as `cline --id <uuid>` and resumes with the same
   flag. An unknown id starts a session under exactly that id; a known id
   resumes it.
@@ -367,9 +372,10 @@ config home, does not follow it: its sessions are not attributed. Set
   expected outcome) until core fixes it.
   `scripts/smoke` asserts the refusal only for a session that never took a
   prompt and does not claim the reported case is refused.
-- **Cline 4.x and later are admitted.** `version_probe` is open above
-  `min = "3.0.74"` (`version-probe-open-range-v1`); a newer release launches
-  without a capture, and drift is caught by capturing new releases
+- **Cline 4.x and later are refused.** `version_probe` declares
+  `min = "3.0.74"` and `below = "4.0.0"`, so the range runs to the next major:
+  a later 3.x launches without a package update, and the next major is
+  refused until the range moves. Drift is caught by capturing new releases
   (`scripts/capture --release`), not by the daemon.
 - **Subagent limits.** The reporter reports a subagent by its `agent_id`
   without a role. A teammate of `/team` carries `parent_agent_id: null`
@@ -574,7 +580,9 @@ Findings of the smoke run:
 
 ## Platforms
 
-Package `pohunek.runtime.cline` 0.2.0, digest
+Package `pohunek.runtime.cline` 0.2.0 (the 0.2.1 checkout states the range
+`[3.0.74, 4.0.0)`; 0.2.1 is not released yet, so an install by id still
+resolves 0.2.0), digest
 `sha256:8db92baf5c4e98b958dffee90a7b4fae2b45b60659b0c5b0ebfb47cd6981b9d2`
 (identical on both platforms), Cline 3.0.75, core v0.45.0, except the
 `scripts/smoke` rows (Cline 3.0.74, core `4f1b8689`, not rerun on the
@@ -718,7 +726,9 @@ after 3 s: exit code 1, an `error` record `run timed out after 3s` and
   a profile of its own `CLINE_DIR` observed beside the default home.
 - **`submit_delay_ms = 500`**: the capture kit's pause between typed text and
   Enter; a shorter delay is untested.
-- **Every Cline release after 3.0.75**: accepted by the version range, never captured.
+- **Every Cline release after 3.0.75 up to 4.0.0**: accepted by the version
+  range, never captured; a fresh capture updates the lock without narrowing
+  the range.
 - **macOS arm64**: everything in the Linux sections above except the rows
   of [Platforms](#platforms) marked verified there: no screen, hook payload,
   process tree, store, hub or session was captured, and `detect-check` has no
