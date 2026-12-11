@@ -901,6 +901,9 @@ step_version() {
   [[ -x "$bin" ]] || die "not installed; run the install step"
   [[ "$(jq -r .version "$w/package.json")" == "$RELEASE" ]] || die "installed wrapper is not $RELEASE"
   {
+    # The descriptor's supported range runs to the next major ([3.0.74, 4.0.0)
+    # at the time of writing); a fresh capture updates this lock without
+    # narrowing the range, and `min`/`below` move only with a new capture.
     printf 'release=%s\n' "$RELEASE"
     [[ -z "$OLD_RELEASE" ]] || printf 'old_release=%s\n' "$OLD_RELEASE"
     awk -F'\t' '{ printf "%s.integrity=%s\n", $1, $2 }' "$ROOT/dl/$RELEASE/integrity.tsv"

@@ -12,7 +12,7 @@
 
 schema = 1
 id = "pohunek.runtime.cline"
-version = "0.2.0"
+version = "0.2.1"
 runtime_api = 1
 requires = [
   "launch-env-v1",
@@ -20,7 +20,6 @@ requires = [
   "integration-cline-hook-v1",
   "placement-v1",
   "transcripts-cline-session-v1",
-  "version-probe-open-range-v1",
 ]
 
 [runtime]
@@ -36,9 +35,10 @@ detect_manifest = "detect.toml"
 prompt_arg = false
 # `cline --version` prints the release alone on stdout, also through the Node
 # wrapper (compat/install/version.txt).
-# Open-ended range: every release from `min` on is admitted, so a newer 3.x or
-# 4.x launches without a package update; drift is caught by capturing new releases.
-version_probe = { parser = "semver-v1", args = ["--version"], min = "3.0.74" }
+# The supported range is `[3.0.74, 4.0.0)`: it runs to the next major, so every
+# later 3.x release is admitted without a package update and 4.0.0 is refused;
+# drift is caught by capturing new releases.
+version_probe = { parser = "semver-v1", args = ["--version"], min = "3.0.74", below = "4.0.0" }
 
 # Compiled core handler: it sets `CLINE_SANDBOX=1` and `CLINE_SANDBOX_DATA_DIR`
 # on every create and resume launch, so a session stays in the TUI process

@@ -185,11 +185,12 @@ fn the_version_probe_accepts_the_captured_banner_and_the_supported_range_only() 
         release.lines().any(|l| l == format!("release={version}")),
         "the probed release {version} is the locked release"
     );
-    for accepted in ["3.0.74", "3.0.75", "3.9.9", "4.0.0", "10.2.3"] {
+    // The range runs to the next major: every later 3.x release is admitted
+    // without a package update, and the next major is refused.
+    for accepted in ["3.0.74", "3.0.75", "3.1.0", "3.9.9"] {
         assert!(policy.check_output(accepted).is_ok(), "{accepted}");
     }
-    // The range is open above `min`; older releases, suffixes and banners are refused.
-    for refused in ["3.0.73", "3.0.74-rc.1", "Cline 3.0.74", ""] {
+    for refused in ["3.0.73", "4.0.0", "4.1.0", "3.0.74-rc.1", "Cline 3.0.74", ""] {
         assert!(policy.check_output(refused).is_err(), "{refused:?}");
     }
 }
